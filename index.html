@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ритм — трекер привычек</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#">✦ ритм<span class="brand-dot">.</span></a>
+    <p class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+    <button class="nav-item" type="button"><span>▦</span> Мои привычки</button>
+    <div class="side-note">
+      <div class="note-icon">✧</div>
+      <strong>Маленькие шаги создают большие перемены.</strong>
+      <span>Данные хранятся на этом устройстве</span>
+    </div>
+    <div class="sidebar-bottom"><span class="online-dot"></span>Твой ритм. Твои правила.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayLabel">ТВОЙ ПРОГРЕСС</p>
+        <h1>Мои привычки</h1>
+      </div>
+      <div class="top-date" id="dateNow">—</div>
+    </header>
+
+    <section class="welcome-row">
+      <div class="welcome-copy">
+        <p class="welcome-kicker">НОВЫЙ ДЕНЬ — НОВАЯ ВОЗМОЖНОСТЬ</p>
+        <h2>Каждый день <span>имеет значение.</span></h2>
+        <p>Выбери маленькое действие и сделай его частью своей жизни.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="hill hill-one"></div>
+        <div class="hill hill-two"></div>
+        <span class="spark spark-a">✦</span>
+        <span class="spark spark-b">✦</span>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon">✦</div>
+        <div class="summary-caption">Привычек всего</div>
+        <div class="summary-value"><span id="totalHabits">0</span></div>
+        <div class="summary-foot">на твоём пути</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">✓</div>
+        <div class="summary-caption">Выполнено сегодня</div>
+        <div class="summary-value"><span id="doneToday">0</span><span class="summary-unit">%</span></div>
+        <div class="summary-foot">от дневных целей</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">↗</div>
+        <div class="summary-caption">Всего отметок сегодня</div>
+        <div class="summary-value"><span id="checksToday">0</span></div>
+        <div class="summary-foot">маленьких побед</div>
+      </div>
+    </section>
+
+    <section class="list-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ТВОЙ СПИСОК</p>
+          <h2 id="listTitle">На сегодня</h2>
+        </div>
+        <div class="heading-controls">
+          <div class="day-picker">
+            <button class="icon-btn" id="prevDay" type="button" title="Предыдущий день">‹</button>
+            <input type="date" id="dayPicker" aria-label="Выбранный день">
+            <button class="icon-btn" id="nextDay" type="button" title="Следующий день">›</button>
+            <button class="secondary-btn" id="todayBtn" type="button">Сегодня</button>
+          </div>
+          <button class="primary-btn" id="addBtn" type="button"><span>＋</span>Добавить привычку</button>
+        </div>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="Поиск привычки…" autocomplete="off" aria-label="Поиск привычки">
+        </div>
+        <select id="sortSelect" aria-label="Сортировка">
+          <option value="manual">Свой порядок</option>
+          <option value="name">По имени</option>
+          <option value="progress">По прогрессу</option>
+          <option value="streak">По серии</option>
+        </select>
+        <div class="filter-chips" id="filterChips"></div>
+      </div>
+
+      <div id="habitList" class="habit-list"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-symbol">✧</div>
+        <h3>Начни с одной привычки</h3>
+        <p>Добавь то, что хочешь регулярно делать. Остальное — шаг за шагом.</p>
+        <button class="primary-btn" id="emptyAddBtn" type="button"><span>＋</span>Добавить привычку</button>
+      </div>
+
+      <div id="noResults" class="empty-state hidden">
+        <div class="empty-symbol">⌕</div>
+        <h3>Ничего не найдено</h3>
+        <p>Попробуй изменить запрос или сбросить фильтры.</p>
+        <button class="secondary-btn" id="resetFiltersBtn" type="button">Сбросить фильтры</button>
+      </div>
+    </section>
+
+    <footer>
+      <span>Твой ритм. Твои правила. Сделано с заботой о прогрессе ✦</span>
+      <div class="footer-actions">
+        <button class="secondary-btn" id="exportBtn" type="button" title="Скачать резервную копию JSON">⤓ Экспорт</button>
+        <button class="calendar-btn" id="toggleCalendarBtn" type="button">🗓 Календарь</button>
+      </div>
+    </footer>
+
+    <section id="calendarView" class="calendar-view hidden">
+      <div class="calendar-view-head">
+        <div>
+          <p class="eyebrow">ОБЗОР МЕСЯЦА · КЛИКНИ ПО ДНЮ</p>
+          <h2 class="cal-month-title" id="calMonthTitle">Месяц</h2>
+        </div>
+        <div class="cal-nav">
+          <button class="icon-btn" id="calPrev" type="button" title="Предыдущий месяц">‹</button>
+          <button class="secondary-btn" id="calToday" type="button">Текущий месяц</button>
+          <button class="icon-btn" id="calNext" type="button" title="Следующий месяц">›</button>
+        </div>
+      </div>
+      <p class="week-note">Выбранный день: <strong id="calSelectedLabel">—</strong>. Отметки «＋1» и «−1» ставятся именно на него.</p>
+      <div class="cal-legend" id="calLegend"></div>
+      <div class="calendar-view-body">
+        <div class="calendar-big">
+          <div class="cal-big-head"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+          <div class="cal-big-grid" id="calBigGrid"></div>
+        </div>
+        <aside>
+          <p class="eyebrow" style="margin:0 0 10px">СТАТИСТИКА ПО ПРИВЫЧКАМ</p>
+          <div class="cal-stats-list" id="calStatsList"></div>
+          <p class="week-note"><strong>Серия</strong> — сколько дней подряд привычка выполнена полностью (от сегодня назад, но не раньше даты старта). Пропуск дня обнуляет серию.<br>
+          <strong>Неделя</strong> — полностью выполненные дни с понедельника (или с даты старта) по сегодня ÷ количество прошедших дней × 100%.<br>
+          <strong>«Запущена»</strong> — если 3 и более дней подряд нет ни одной отметки.<br>
+          <strong>Старт</strong> — день, который ты выбрал в календарье при создании привычки.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="habitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <form id="habitForm" class="modal" novalidate>
+    <button class="modal-close" id="closeModal" type="button" aria-label="Закрыть">×</button>
+    <p class="eyebrow" id="modalEyebrow">НОВАЯ ПРИВЫЧКА</p>
+    <h2 id="modalTitle">Добавить привычку</h2>
+
+    <label for="habitName">Название привычки</label>
+    <input id="habitName" type="text" maxlength="60" placeholder="Например: зарядка 10 минут" autocomplete="off">
+
+    <div class="form-row">
+      <div>
+        <label for="habitTarget">Цель на день</label>
+        <div class="stepper">
+          <button type="button" id="targetMinus" aria-label="Уменьшить цель">−</button>
+          <input id="habitTarget" type="number" min="1" max="999" step="1" value="1" inputmode="numeric">
+          <button type="button" id="targetPlus" aria-label="Увеличить цель">＋</button>
+        </div>
+      </div>
+      <div>
+        <label>Цвет привычки</label>
+        <div class="color-picker" id="colorPicker"></div>
+      </div>
+    </div>
+
+    <label>Дата начала — выбери любой день в календаре</label>
+    <div class="mcal">
+      <div class="mcal-head-row">
+        <span class="mcal-title" id="mcalTitle">Месяц</span>
+        <div class="mcal-nav">
+          <button class="icon-btn" id="mcalPrev" type="button" title="Предыдущий месяц">‹</button>
+          <button class="icon-btn" id="mcalNext" type="button" title="Следующий месяц">›</button>
+        </div>
+      </div>
+      <div class="mcal-grid" id="mcalGrid"></div>
+      <div class="mcal-foot">
+        <span class="mcal-selected" id="mcalSelected">—</span>
+        <div class="mcal-quick" id="mcalQuick">
+          <button type="button" class="quick-chip" data-quick="0">Сегодня</button>
+          <button type="button" class="quick-chip" data-quick="-1">Вчера</button>
+          <button type="button" class="quick-chip" data-quick="-7">Неделю назад</button>
+        </div>
+        <input type="date" id="mcalDate" aria-label="Дата начала вручную">
+      </div>
+    </div>
+
+    <label class="toggle-row" id="markStartRow">
+      <input type="checkbox" id="markStart">
+      <span class="switch" aria-hidden="true"></span>
+      <span class="toggle-text">
+        <strong>Отметить выполнение за выбранную дату</strong>
+        <span>Привычка сразу получит полную отметку за этот день — удобно, если начинаешь задним числом.</span>
+      </span>
+    </label>
+
+    <div class="modal-actions">
+      <button class="secondary-btn" id="cancelModal" type="button">Отмена</button>
+      <button class="primary-btn" type="submit">Сохранить</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button id="toastAction" class="toast-action hidden" type="button"></button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
